@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "TemplateClipboard",
+  "version": "1.0",
+  "description": "Quickly paste saved templates using the backslash key.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "128": "assets/icons/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "icons": {
+    "128": "assets/icons/icon128.png",
+    "64": "assets/icons/icon64.png",
+    "32": "assets/icons/icon32.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["assets/scripts/content.js"],
+      "css": ["assets/styles/content.css"],
+      "all_frames": true
+    }
+  ],
+  "background": {
+    "service_worker": "assets/scripts/background.js"
+  }
+}

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TemplateClipboard Options</title>
+  <link rel="stylesheet" href="assets/styles/options.css">
+</head>
+<body>
+  <div class="page-background">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+  </div>
+
+  <div class="container">
+    <header class="hero">
+      <div class="hero-meta">
+        <div class="logo-mark">TC</div>
+        <div>
+          <p class="eyebrow">TemplateClipboard</p>
+          <h1>Manage templates with ease</h1>
+        </div>
+      </div>
+      <p class="subtitle">Organize reusable snippets, set your appearance, and keep your workflow tidy.</p>
+    </header>
+    
+    <div class="grid-container">
+      <!-- Tile 1: Manage Templates -->
+      <div class="tile tile-primary" id="tile-templates">
+        <div class="tile-header">
+          <div class="tile-icon">📋</div>
+          <div>
+            <p class="eyebrow">Library</p>
+            <h2>Manage Templates</h2>
+          </div>
+        </div>
+        <div class="tile-content">
+          <div class="template-form">
+            <label for="template-name">Template name</label>
+            <input type="text" id="template-name" placeholder="Meeting notes, bug report..." />
+
+            <label for="template-content">Content</label>
+            <textarea id="template-content" placeholder="Add the reusable text here"></textarea>
+
+            <button id="add-template-btn" class="btn-primary">Add template</button>
+          </div>
+          <div class="template-list-wrapper">
+            <div class="list-header">Saved templates</div>
+            <ul id="template-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tile 2: Color Theme (Placeholder) -->
+      <div class="tile tile-secondary" id="tile-colors">
+        <div class="tile-header">
+          <div class="tile-icon">🎨</div>
+          <div>
+            <p class="eyebrow">Appearance</p>
+            <h2>Color Theme</h2>
+          </div>
+        </div>
+        <div class="tile-content tile-placeholder">
+          <div class="placeholder-content">
+            <div class="placeholder-icon">🌈</div>
+            <p class="placeholder-text">Color customization</p>
+            <p class="placeholder-subtext">Coming soon</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tile 3: About (Placeholder) -->
+      <div class="tile tile-accent" id="tile-about">
+        <div class="tile-header">
+          <div class="tile-icon">ℹ️</div>
+          <div>
+            <p class="eyebrow">About</p>
+            <h2>Extension Info</h2>
+          </div>
+        </div>
+        <div class="tile-content tile-placeholder">
+          <div class="placeholder-content">
+            <div class="placeholder-icon">📖</div>
+            <p class="placeholder-text">Extension details</p>
+            <p class="placeholder-subtext">Coming soon</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tile 4: Support (Placeholder) -->
+      <div class="tile tile-support" id="tile-support">
+        <div class="tile-header">
+          <div class="tile-icon">☕</div>
+          <div>
+            <p class="eyebrow">Support</p>
+            <h2>Buy Me a Coffee</h2>
+          </div>
+        </div>
+        <div class="tile-content tile-placeholder">
+          <div class="placeholder-content">
+            <div class="placeholder-icon">💝</div>
+            <p class="placeholder-text">Support development</p>
+            <p class="placeholder-subtext">Thanks for your help</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="assets/scripts/options.js"></script>
+</body>
+</html>
