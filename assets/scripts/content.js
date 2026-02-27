@@ -28,7 +28,7 @@ function loadTemplates(callback) {
     });
   } catch (e) {
     // Catch errors if extension context is invalid during call
-    console.debug('Template Clipboard: Extension context invalidated');
+    console.debug('ClipVault: Extension context invalidated');
   }
 }
 

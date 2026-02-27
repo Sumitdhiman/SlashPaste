@@ -1,8 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
   const listElement = document.getElementById('template-list');
-  const nameInput = document.getElementById('new-template-name');
-  const contentInput = document.getElementById('new-template-content');
-  const addButton = document.getElementById('add-btn');
+  const countElement = document.getElementById('template-count');
 
   // Open Options Page
   const optionsBtn = document.getElementById('options-btn');
@@ -30,42 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
   `;
   document.head.appendChild(style);
 
-  addButton.addEventListener('click', () => {
-    const name = nameInput.value.trim();
-    const content = contentInput.value.trim();
-    
-    if (name && content) {
-      addTemplate(name, content);
-      nameInput.value = '';
-      contentInput.value = '';
-      nameInput.focus();
-    } else if (!name) {
-      nameInput.focus();
-      nameInput.style.borderColor = '#ff4757';
-      setTimeout(() => nameInput.style.borderColor = '', 500);
-    } else if (!content) {
-      contentInput.focus();
-      contentInput.style.borderColor = '#ff4757';
-      setTimeout(() => contentInput.style.borderColor = '', 500);
-    }
-  });
-
-  // Allow Enter key in name input to move to content
-  nameInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      contentInput.focus();
-    }
-  });
-
-  // Allow Ctrl+Enter in textarea to submit
-  contentInput.addEventListener('keypress', (e) => {
-    if (e.key === 'Enter' && e.ctrlKey) {
-      e.preventDefault();
-      addButton.click();
-    }
-  });
-
   function loadTemplates() {
     chrome.storage.sync.get(['templates'], (result) => {
       const templates = result.templates || [];
@@ -74,11 +36,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function renderList(templates) {
+    if (countElement) {
+      countElement.textContent = String(templates.length);
+    }
+
     if (templates.length === 0) {
       listElement.innerHTML = `
         <div class="empty-state">
           <div class="empty-state-icon">📋</div>
-          <div class="empty-state-text">No templates yet. Create your first one below!</div>
+          <div class="empty-state-text">No templates yet. Add some in Settings!</div>
         </div>
       `;
       return;
@@ -128,14 +94,6 @@ document.addEventListener('DOMContentLoaded', () => {
       };
       
       listElement.appendChild(div);
-    });
-  }
-
-  function addTemplate(name, content) {
-    chrome.storage.sync.get(['templates'], (result) => {
-      const templates = result.templates || [];
-      templates.unshift({ id: Date.now(), name: name, content: content });
-      chrome.storage.sync.set({ templates: templates }, loadTemplates);
     });
   }
 

@@ -1,18 +1,18 @@
 :root {
-  --bg: #f7f4ff;
-  --bg-2: #f1edff;
+  --bg: #FDFDFF;
+  --bg-2: #F8F7FF;
   --tile-bg: #ffffff;
-  --text: #1f2430;
-  --muted: #6b7280;
-  --primary: #8b5cf6;
-  --primary-soft: #ede9fe;
+  --text: #29294B;
+  --muted: #696981;
+  --primary: #5955D1;
+  --primary-soft: #EEEEFF;
   --secondary: #22c55e;
-  --accent: #f97316;
+  --accent: #5955D1;
   --support: #0ea5e9;
   --border-radius: 16px;
-  --shadow: 0 16px 40px rgba(44, 32, 80, 0.12);
-  --shadow-soft: 0 8px 24px rgba(44, 32, 80, 0.08);
-  --card-border: 1px solid rgba(139, 92, 246, 0.12);
+  --shadow: 0 16px 40px rgba(114, 114, 255, 0.12);
+  --shadow-soft: 0 8px 24px rgba(114, 114, 255, 0.08);
+  --card-border: 1px solid #E1E1E8;
 }
 
 * {
@@ -24,7 +24,7 @@
 body {
   font-family: "Manrope", "Segoe UI", sans-serif;
   color: var(--text);
-  background: radial-gradient(circle at 10% 20%, var(--bg) 0%, var(--bg-2) 45%, #ffffff 90%);
+  background: linear-gradient(180deg, #FDFDFF 0%, #F8F7FF 100%);
   min-height: 100vh;
   position: relative;
   overflow-x: hidden;
@@ -50,13 +50,13 @@ body {
 .blob-1 {
   top: -80px;
   left: -120px;
-  background: #d9c7ff;
+  background: #d9d8ff;
 }
 
 .blob-2 {
   bottom: -100px;
   right: -140px;
-  background: #c7f1ff;
+  background: #dde2ff;
 }
 
 .container {
@@ -81,7 +81,7 @@ body {
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+  background: linear-gradient(180deg, #9895FF 0%, #514DCC 100%);
   color: #ffffff;
   font-weight: 800;
   display: grid;
@@ -131,7 +131,7 @@ h1 {
 .tile:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow);
-  border-color: rgba(139, 92, 246, 0.28);
+  border-color: rgba(89, 85, 209, 0.28);
 }
 
 .tile-header {
@@ -223,7 +223,7 @@ textarea:focus {
   outline: none;
   border-color: var(--primary);
   background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+  box-shadow: 0 0 0 4px rgba(89, 85, 209, 0.12);
 }
 
 textarea {
@@ -233,7 +233,7 @@ textarea {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+  background: linear-gradient(180deg, #9895FF 0%, #514DCC 100%);
   color: #ffffff;
   border: none;
   padding: 14px;
@@ -241,13 +241,14 @@ textarea {
   font-weight: 800;
   letter-spacing: 0.02em;
   cursor: pointer;
-  box-shadow: 0 12px 30px rgba(139, 92, 246, 0.28);
+  box-shadow: 0 12px 30px rgba(89, 85, 209, 0.28);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .btn-primary:hover {
+  background: linear-gradient(180deg, #8E8BFF 0%, #4440B4 100%);
   transform: translateY(-1px);
-  box-shadow: 0 16px 34px rgba(139, 92, 246, 0.32);
+  box-shadow: 0 16px 34px rgba(89, 85, 209, 0.32);
 }
 
 .btn-primary:active {
@@ -276,6 +277,7 @@ textarea {
   padding: 0;
   margin: 0;
   overflow-y: auto;
+  overflow-x: hidden;
   max-height: 260px;
 }
 
@@ -293,8 +295,8 @@ textarea {
 
 .template-item:hover {
   background: #ffffff;
-  border-color: rgba(139, 92, 246, 0.3);
-  box-shadow: 0 10px 20px rgba(44, 32, 80, 0.08);
+  border-color: rgba(89, 85, 209, 0.3);
+  box-shadow: 0 10px 20px rgba(114, 114, 255, 0.08);
   transform: translateX(4px);
 }
 
@@ -359,6 +361,62 @@ textarea {
 
 .placeholder-subtext {
   color: var(--muted);
+}
+
+/* About tile */
+.about-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+
+.about-list li {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text);
+  padding: 12px 14px;
+  background: #f8fafc;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.about-list li:hover {
+  background: #ffffff;
+  border-color: rgba(89, 85, 209, 0.25);
+}
+
+.about-list a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.about-list a:hover {
+  text-decoration: underline;
+}
+
+.about-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #e5e7eb;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.about-footer a {
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.about-footer a:hover {
+  text-decoration: underline;
 }
 
 @media (max-width: 720px) {

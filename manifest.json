@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "TemplateClipboard",
+  "name": "ClipVault – Text Template Manager",
   "version": "1.0",
-  "description": "Quickly paste saved templates using the backslash key.",
+  "description": "ClipVault – Save and paste reusable text templates anywhere. Boost productivity with one-click snippets and clipboard shortcuts.",
   "permissions": [
     "storage",
     "activeTab"
