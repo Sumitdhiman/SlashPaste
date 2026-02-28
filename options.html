@@ -12,29 +12,29 @@
     <div class="blob blob-2"></div>
   </div>
 
-  <div class="container">
-    <header class="hero">
-      <div class="hero-meta">
-        <div class="logo-mark">CV</div>
+  <div class="options-container">
+    <header class="options-header">
+      <div class="header-info">
+        <div class="header-logo">CV</div>
         <div>
-          <p class="eyebrow">ClipVault</p>
-          <h1>Manage templates with ease</h1>
+          <p class="header-eyebrow">ClipVault</p>
+          <h1>ClipVault Settings</h1>
         </div>
       </div>
-      <p class="subtitle">Organize reusable snippets, set your appearance, and keep your workflow tidy.</p>
+      <p class="header-subtitle">Modify ClipVault Settings here on this page.</p>
     </header>
     
-    <div class="grid-container">
+    <div class="options-grid">
       <!-- Tile 1: Manage Templates -->
-      <div class="tile tile-primary" id="tile-templates">
-        <div class="tile-header">
-          <div class="tile-icon">📋</div>
+      <div class="option-card option-card-primary" id="tile-templates">
+        <div class="option-card-header">
+          <div class="option-card-icon">📋</div>
           <div>
-            <p class="eyebrow">Library</p>
+            <p class="header-eyebrow">Library</p>
             <h2>Manage Templates</h2>
           </div>
         </div>
-        <div class="tile-content">
+        <div class="option-card-content">
           <div class="template-form">
             <label for="template-name">Template name</label>
             <input type="text" id="template-name" placeholder="Meeting notes, bug report..." />
@@ -48,83 +48,82 @@
       </div>
 
       <!-- Tile: Saved Templates -->
-      <div class="tile tile-primary" id="tile-saved">
-        <div class="tile-header">
-          <div class="tile-icon">📑</div>
+      <div class="option-card option-card-primary" id="tile-saved">
+        <div class="option-card-header">
+          <div class="option-card-icon">📑</div>
           <div>
-            <p class="eyebrow">Library</p>
+            <p class="header-eyebrow">Library</p>
             <h2>Saved Templates</h2>
           </div>
         </div>
-        <div class="tile-content">
-          <div class="template-list-wrapper">
-            <div class="list-header">Saved templates</div>
+        <div class="option-card-content">
+          <div class="template-list-container">
+            <div class="template-list-header">Saved templates</div>
             <ul id="template-list"></ul>
           </div>
         </div>
       </div>
 
-      <!-- Tile 2: Color Theme (Placeholder) -->
-      <div class="tile tile-secondary" id="tile-colors">
-        <div class="tile-header">
-          <div class="tile-icon">🎨</div>
-          <div>
-            <p class="eyebrow">Appearance</p>
-            <h2>Color Theme</h2>
-          </div>
-        </div>
-        <div class="tile-content tile-placeholder">
-          <div class="placeholder-content">
-            <div class="placeholder-icon">🌈</div>
-            <p class="placeholder-text">Color customization</p>
-            <p class="placeholder-subtext">Coming soon</p>
-          </div>
-        </div>
-      </div>
-
       <!-- Tile 3: About -->
-      <div class="tile tile-accent" id="tile-about">
-        <div class="tile-header">
-          <div class="tile-icon">ℹ️</div>
+      <div class="option-card option-card-accent" id="tile-about">
+        <div class="option-card-header">
+          <div class="option-card-icon">ℹ️</div>
           <div>
-            <p class="eyebrow">About</p>
-            <h2>Extension Info</h2>
+            <p class="header-eyebrow">About</p>
+            <h2>More Info</h2>
           </div>
         </div>
-        <div class="tile-content">
-          <ul class="about-list">
+        <div class="option-card-content">
+          <ul class="info-list">
             <li>If you liked <strong>ClipVault</strong>, please rate it on the
               <a href="https://chromewebstore.google.com/" target="_blank">Chrome Web Store</a>
               — your review helps a lot!
             </li>
-            <li>Have a question, found a bug, or have an idea?
-              <a href="https://github.com/" target="_blank">Open an issue on GitHub.</a>
+            <li>Available on the Mozilla Addons store
+              <a href="https://github.com/" target="_blank">here.</a>
             </li>
-            <li>Use <strong>Shift + Alt + C</strong> to open ClipVault from anywhere. You can change this shortcut in your browser's Extension settings.</li>
           </ul>
-          <div class="about-footer">
+          <div class="info-footer">
             <p>Designed with ♥ by <a href="https://yourwindowsguide.com" target="_blank">Your Windows Guide</a></p>
           </div>
         </div>
       </div>
 
       <!-- Tile 4: Support (Placeholder) -->
-      <div class="tile tile-support" id="tile-support">
-        <div class="tile-header">
-          <div class="tile-icon">☕</div>
+      <div class="option-card option-card-support" id="tile-support">
+        <div class="option-card-header">
+          <div class="option-card-icon">☕</div>
           <div>
-            <p class="eyebrow">Support</p>
+            <p class="header-eyebrow">Support</p>
             <h2>Buy Me a Coffee</h2>
           </div>
         </div>
-        <div class="tile-content tile-placeholder">
+        <div class="option-card-content placeholder-card">
           <div class="placeholder-content">
             <div class="placeholder-icon">💝</div>
                         <a href="https://www.buymeacoffee.com/yourwindowsguide" target="_blank">
         <img style="width: 70%; height: auto;" src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee">
     </a>
-            <p class="placeholder-subtext">Thanks for your help</p>
+            <p class="placeholder-description">Thanks for your help</p>
           </div>
+        </div>
+      </div>
+      <div class="option-card option-card-accent" id="tile-about">
+        <div class="option-card-header">
+          <div class="option-card-icon">ℹ️</div>
+          <div>
+            <p class="header-eyebrow">Usability</p>
+            <h2>How to use the Extension</h2>
+          </div>
+        </div>
+        <div class="option-card-content">
+          <ul class="info-list">
+            <li>You can press the Backslash(\) key to quickly open the extension when you're on a text field. Customised key available in the future.</li>
+            </li>
+            <li>Have a question, found a bug, or have an idea?
+              <a href="https://github.com/" target="_blank">Open an issue on GitHub.</a>
+            </li>
+           
         </div>
       </div>
     </div>

@@ -59,25 +59,25 @@ body {
   background: #dde2ff;
 }
 
-.container {
+.options-container {
   max-width: 1200px;
   margin: 0 auto;
 }
 
-.hero {
+.options-header {
   display: flex;
   flex-direction: column;
   gap: 12px;
   margin-bottom: 32px;
 }
 
-.hero-meta {
+.header-info {
   display: flex;
   align-items: center;
   gap: 14px;
 }
 
-.logo-mark {
+.header-logo {
   width: 48px;
   height: 48px;
   border-radius: 14px;
@@ -90,7 +90,7 @@ body {
   letter-spacing: 0.02em;
 }
 
-.eyebrow {
+.header-eyebrow {
   text-transform: uppercase;
   font-size: 12px;
   letter-spacing: 0.16em;
@@ -104,19 +104,42 @@ h1 {
   letter-spacing: -0.02em;
 }
 
-.subtitle {
+.header-subtitle {
   color: var(--muted);
   max-width: 720px;
   line-height: 1.5;
 }
 
-.grid-container {
+.options-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
-.tile {
+@media (max-width: 1024px) {
+  .options-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .options-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Make template form card span 2 columns */
+#tile-templates {
+  grid-column: span 2;
+}
+
+@media (max-width: 1024px) {
+  #tile-templates {
+    grid-column: span 1;
+  }
+}
+
+.option-card {
   background: var(--tile-bg);
   border-radius: var(--border-radius);
   box-shadow: var(--shadow-soft);
@@ -128,13 +151,13 @@ h1 {
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-.tile:hover {
+.option-card:hover {
   transform: translateY(-6px);
   box-shadow: var(--shadow);
   border-color: rgba(89, 85, 209, 0.28);
 }
 
-.tile-header {
+.option-card-header {
   display: flex;
   align-items: center;
   gap: 14px;
@@ -142,7 +165,7 @@ h1 {
   border-bottom: 1px solid rgba(0, 0, 0, 0.03);
 }
 
-.tile-icon {
+.option-card-icon {
   width: 44px;
   height: 44px;
   border-radius: 12px;
@@ -154,17 +177,17 @@ h1 {
   transition: transform 0.25s ease;
 }
 
-.tile:hover .tile-icon {
+.option-card:hover .option-card-icon {
   transform: scale(1.08) rotate(3deg);
 }
 
-.tile h2 {
+.option-card h2 {
   margin: 0;
   font-size: 18px;
   letter-spacing: -0.01em;
 }
 
-.tile-content {
+.option-card-content {
   padding: 18px 20px 20px;
   display: flex;
   flex-direction: column;
@@ -173,17 +196,17 @@ h1 {
 }
 
 /* Variants */
-.tile-secondary .tile-icon {
+.option-card-secondary .option-card-icon {
   background: #ecfdf3;
   color: var(--secondary);
 }
 
-.tile-accent .tile-icon {
+.option-card-accent .option-card-icon {
   background: #fff4e6;
   color: var(--accent);
 }
 
-.tile-support .tile-icon {
+.option-card-support .option-card-icon {
   background: #e0f2fe;
   color: var(--support);
 }
@@ -256,14 +279,14 @@ textarea {
 }
 
 /* Template list */
-.template-list-wrapper {
+.template-list-container {
   display: flex;
   flex-direction: column;
   gap: 10px;
   flex: 1;
 }
 
-.list-header {
+.template-list-header {
   font-size: 12px;
   text-transform: uppercase;
   letter-spacing: 0.14em;
@@ -276,6 +299,9 @@ textarea {
   list-style: none;
   padding: 0;
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
   overflow-y: auto;
   overflow-x: hidden;
   max-height: 260px;
@@ -299,6 +325,7 @@ textarea {
   box-shadow: 0 10px 20px rgba(114, 114, 255, 0.08);
   transform: translateX(4px);
 }
+
 
 .template-info {
   display: flex;
@@ -337,8 +364,7 @@ textarea {
 }
 
 /* Placeholder blocks */
-.tile-placeholder {
-  justify-content: center;
+.placeholder-card {
   align-items: center;
   text-align: center;
   display: flex;
@@ -355,16 +381,16 @@ textarea {
   font-size: 48px;
 }
 
-.placeholder-text {
+.placeholder-title {
   font-weight: 700;
 }
 
-.placeholder-subtext {
+.placeholder-description {
   color: var(--muted);
 }
 
 /* About tile */
-.about-list {
+.info-list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -374,7 +400,7 @@ textarea {
   flex: 1;
 }
 
-.about-list li {
+.info-list li {
   font-size: 14px;
   line-height: 1.6;
   color: var(--text);
@@ -385,22 +411,22 @@ textarea {
   transition: border-color 0.2s ease, background 0.2s ease;
 }
 
-.about-list li:hover {
+.info-list li:hover {
   background: #ffffff;
   border-color: rgba(89, 85, 209, 0.25);
 }
 
-.about-list a {
+.info-list a {
   color: var(--accent);
   font-weight: 700;
   text-decoration: none;
 }
 
-.about-list a:hover {
+.info-list a:hover {
   text-decoration: underline;
 }
 
-.about-footer {
+.info-footer {
   margin-top: auto;
   padding-top: 14px;
   border-top: 1px solid #e5e7eb;
@@ -409,22 +435,12 @@ textarea {
   color: var(--muted);
 }
 
-.about-footer a {
-  color: var(--accent);
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.about-footer a:hover {
-  text-decoration: underline;
-}
-
 @media (max-width: 720px) {
   body {
     padding: 24px 16px 40px;
   }
 
-  .hero-meta {
+  .header-info {
     align-items: flex-start;
   }
 }
