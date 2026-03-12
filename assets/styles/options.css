@@ -232,7 +232,8 @@ button {
 }
 
 input,
-textarea {
+textarea,
+select {
   width: 100%;
   padding: 12px 14px;
   border-radius: 12px;
@@ -241,12 +242,37 @@ textarea {
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
+select {
+  appearance: none;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23696981' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  padding-right: 36px;
+}
+
 input:focus,
-textarea:focus {
+textarea:focus,
+select:focus {
   outline: none;
   border-color: var(--primary);
   background: #ffffff;
   box-shadow: 0 0 0 4px rgba(89, 85, 209, 0.12);
+}
+
+.trigger-key-hint {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.5;
+  margin-top: -4px;
+}
+
+.trigger-key-saved-msg {
+  color: var(--secondary);
+  font-size: 13px;
+  font-weight: 600;
+  display: none;
+  margin-top: -4px;
 }
 
 textarea {
@@ -305,6 +331,25 @@ textarea {
   overflow-y: auto;
   overflow-x: hidden;
   max-height: 260px;
+  scrollbar-width: thin;
+  scrollbar-color: #C9C8F5 transparent;
+}
+
+#template-list::-webkit-scrollbar {
+  width: 4px;
+}
+
+#template-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#template-list::-webkit-scrollbar-thumb {
+  background: #C9C8F5;
+  border-radius: 99px;
+}
+
+#template-list::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
 }
 
 .template-item {

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "ClipVault – Text Template Manager",
+  "name": "SlashPaste - Text Snippet Manager",
   "version": "1.0",
-  "description": "ClipVault – Save and paste reusable text templates anywhere. Boost productivity with one-click snippets and clipboard shortcuts.",
+  "description": "Press the desired key in any text field to insert saved snippets — emails, replies, code etc. Fast text expansion right at your cursor.",
   "permissions": [
     "storage",
     "activeTab"

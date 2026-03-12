@@ -3,9 +3,28 @@ document.addEventListener('DOMContentLoaded', () => {
   const nameInput = document.getElementById('template-name');
   const contentInput = document.getElementById('template-content');
   const addBtn = document.getElementById('add-template-btn');
+  const triggerKeySelect = document.getElementById('trigger-key-select');
+  const triggerKeySavedMsg = document.getElementById('trigger-key-saved');
 
   // Load initial templates
   loadTemplates();
+
+  // Load saved trigger key
+  chrome.storage.sync.get(['triggerKey'], (result) => {
+    if (triggerKeySelect && result.triggerKey) {
+      triggerKeySelect.value = result.triggerKey;
+    }
+  });
+
+  // Save trigger key on change
+  if (triggerKeySelect) {
+    triggerKeySelect.addEventListener('change', () => {
+      chrome.storage.sync.set({ triggerKey: triggerKeySelect.value }, () => {
+        triggerKeySavedMsg.style.display = 'block';
+        setTimeout(() => { triggerKeySavedMsg.style.display = 'none'; }, 2000);
+      });
+    });
+  }
 
   // Add Template logic
   addBtn.addEventListener('click', () => {

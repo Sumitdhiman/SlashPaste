@@ -3,6 +3,29 @@ let activeElement = null;
 let savedTemplates = [];
 let selectedIndex = 0;
 let isPopupVisible = false;
+let triggerKey = '\\';
+
+// Load trigger key from storage
+function loadTriggerKey() {
+  if (!chrome.runtime?.id) return;
+  try {
+    chrome.storage.sync.get(['triggerKey'], (result) => {
+      if (chrome.runtime.lastError) return;
+      triggerKey = result.triggerKey || '\\';
+    });
+  } catch (e) {
+    console.debug('ClipVault: Extension context invalidated');
+  }
+}
+
+// Keep trigger key in sync if changed on the options page
+chrome.storage.onChanged.addListener((changes) => {
+  if (changes.triggerKey) {
+    triggerKey = changes.triggerKey.newValue || '\\';
+  }
+});
+
+loadTriggerKey();
 
 // Initialize popup
 function createPopup() {
@@ -181,8 +204,8 @@ document.addEventListener('keydown', (e) => {
     return;
   }
 
-  // Trigger Key: Backslash '\'
-  if (e.key === '\\') {
+  // Trigger Key: user-configured (default '\\')
+  if (e.key === triggerKey) {
     // Check if we are in an editable element
     activeElement = document.activeElement;
     
